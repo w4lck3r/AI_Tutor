@@ -1,0 +1,21 @@
+{
+  "name": "ai_tutor",
+  "version": "1.0.0",
+  "description": "AI Tutor – backend (server) + React frontend (client)",
+  "private": true,
+  "scripts": {
+    "dev": "npm run dev --prefix server",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "start": "npm run start --prefix server",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/w4lck3r/AI_Tutor.git"
+  },
+  "bugs": { "url": "https://github.com/w4lck3r/AI_Tutor/issues" },
+  "homepage": "https://github.com/w4lck3r/AI_Tutor#readme",
+  "license": "ISC",
+  "author": ""
+}
