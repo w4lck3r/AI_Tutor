@@ -4,9 +4,31 @@ const { authenticate, requireRole } = require('../middleware/authMiddleware');
 
 const router = express.Router();
 
-// List and view quizzes (any authenticated user)
+router.get(
+  '/mine',
+  authenticate,
+  requireRole('instructor'),
+  quizController.listMyQuizzes,
+);
+
+router.post(
+  '/draft-ai',
+  authenticate,
+  requireRole('instructor'),
+  quizController.draftQuizAI,
+);
+
+// List and view quizzes (students: assigned + unassigned quizzes; instructors: all)
 router.get('/', authenticate, quizController.listQuizzes);
+
 router.get('/:id', authenticate, quizController.getQuiz);
+
+router.post(
+  '/:id/assign',
+  authenticate,
+  requireRole('instructor'),
+  quizController.assignQuiz,
+);
 
 // Instructors create quizzes
 router.post(

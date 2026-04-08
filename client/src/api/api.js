@@ -48,11 +48,22 @@ export const api = {
     }),
   quizzes: {
     list: (token) => fetchWithAuth('/quizzes', token),
+    listMine: (token) => fetchWithAuth('/quizzes/mine', token),
     get: (token, id) => fetchWithAuth(`/quizzes/${id}`, token),
     create: (token, body) =>
       fetchWithAuth('/quizzes', token, {
         method: 'POST',
         body: JSON.stringify(body),
+      }),
+    draftAI: (token, body) =>
+      fetchWithAuth('/quizzes/draft-ai', token, {
+        method: 'POST',
+        body: JSON.stringify(body),
+      }),
+    assign: (token, quizId, studentIds) =>
+      fetchWithAuth(`/quizzes/${quizId}/assign`, token, {
+        method: 'POST',
+        body: JSON.stringify({ studentIds }),
       }),
     submitAttempt: (token, quizId, body) =>
       fetchWithAuth(`/quizzes/${quizId}/attempts`, token, {

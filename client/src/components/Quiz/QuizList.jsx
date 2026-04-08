@@ -3,27 +3,38 @@ import { Link } from 'react-router-dom';
 import { AuthContext } from '../../context/AuthContext';
 import { api } from '../../api/api';
 
-export default function QuizList() {
+export default function QuizList({ onQuizzesLoaded }) {
   const { token } = useContext(AuthContext);
   const [quizzes, setQuizzes] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
   useEffect(() => {
-    api.quizzes.list(token)
-      .then(setQuizzes)
+    api.quizzes
+      .list(token)
+      .then((list) => {
+        setQuizzes(list);
+        onQuizzesLoaded?.(list);
+      })
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
-  }, [token]);
+  }, [token, onQuizzesLoaded]);
 
   if (loading) return <p className="text-slate-600">Loading quizzes…</p>;
   if (error) return <p className="text-red-600">{error}</p>;
 
   return (
-    <section className="bg-white rounded-xl shadow p-6">
-      <h2 className="text-xl font-semibold text-slate-800 mb-4">Available quizzes</h2>
+    <section id="instructor-quizzes" className="bg-white rounded-xl shadow p-6 scroll-mt-24">
+      <h2 className="text-xl font-semibold text-slate-800 mb-1">Quizzes from your instructor</h2>
+      <p className="text-sm text-slate-600 mb-4">
+        These are course quizzes from your instructor (separate from the AI practice block above). If your
+        instructor assigned only certain quizzes to you, you will only see those here; otherwise you see all
+        shared quizzes.
+      </p>
       {quizzes.length === 0 ? (
-        <p className="text-slate-600">No quizzes yet. Your instructor will add some soon.</p>
+        <p className="text-slate-600">
+          No quizzes available yet. Ask your instructor if you should have an assigned quiz.
+        </p>
       ) : (
         <ul className="space-y-3">
           {quizzes.map((q) => (

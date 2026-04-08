@@ -10,6 +10,13 @@ export default function AITutor() {
   const [level, setLevel] = useState('beginner');
   const [explanation, setExplanation] = useState(null);
   const [figureUrl, setFigureUrl] = useState(null);
+  const [videoEmbedUrl, setVideoEmbedUrl] = useState(null);
+  const [videoUrl, setVideoUrl] = useState(null);
+  const [keyword, setKeyword] = useState(null);
+  const [concept, setConcept] = useState(null);
+  const [domain, setDomain] = useState(null);
+  const [workedExample, setWorkedExample] = useState(null);
+  const [aiQuiz, setAiQuiz] = useState(null);
   const [examples, setExamples] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -20,12 +27,26 @@ export default function AITutor() {
     setError('');
     setExplanation(null);
     setFigureUrl(null);
+    setVideoEmbedUrl(null);
+    setVideoUrl(null);
+    setKeyword(null);
+    setConcept(null);
+    setDomain(null);
+    setWorkedExample(null);
+    setAiQuiz(null);
     setExamples(null);
     setLoading(true);
     try {
       const res = await api.explain(token, { question: question.trim(), context: context.trim() || undefined, level });
       setExplanation(res.explanation);
-      if (res.figureURL) setFigureUrl(res.figureURL);
+      if (res.figure) setFigureUrl(res.figure);
+      if (res.videoEmbedUrl) setVideoEmbedUrl(res.videoEmbedUrl);
+      if (res.videoUrl) setVideoUrl(res.videoUrl);
+      if (res.keyword) setKeyword(res.keyword);
+      if (res.concept) setConcept(res.concept);
+      if (res.domain) setDomain(res.domain);
+      if (res.example) setWorkedExample(res.example);
+      if (res.quiz) setAiQuiz(res.quiz);
       if (res.examples) setExamples(res.examples);
     } catch (err) {
       setError(err.message || 'Failed to get explanation');
@@ -83,6 +104,13 @@ export default function AITutor() {
         <Explanation
           explanation={explanation}
           figureUrl={figureUrl}
+          videoEmbedUrl={videoEmbedUrl}
+          videoUrl={videoUrl}
+          keyword={keyword}
+          concept={concept}
+          domain={domain}
+          workedExample={workedExample}
+          aiQuiz={aiQuiz}
           examples={examples}
         />
       )}

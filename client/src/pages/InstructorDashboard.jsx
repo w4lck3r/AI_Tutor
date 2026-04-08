@@ -2,6 +2,7 @@ import { useContext } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
 import CreateQuiz from '../components/Instructor/CreateQuiz';
+import InstructorQuizList from '../components/Instructor/InstructorQuizList';
 import StudentProgress from '../components/Instructor/StudentProgress';
 
 export default function InstructorDashboard() {
@@ -31,6 +32,7 @@ export default function InstructorDashboard() {
       </header>
       <main className="max-w-4xl mx-auto px-4 py-8 space-y-8">
         <CreateQuiz />
+        <InstructorQuizList />
         <StudentProgress />
       </main>
     </div>
